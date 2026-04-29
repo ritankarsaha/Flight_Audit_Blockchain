@@ -1,0 +1,18 @@
+{
+  "name":    "@ds-blockchain/chain-anchor",
+  "version": "0.1.0",
+  "main":    "./dist/index.js",
+  "types":   "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test":  "echo 'chain-anchor tested via audit-api integration tests'"
+  },
+  "dependencies": {
+    "@ds-blockchain/types": "workspace:*",
+    "ethers": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0"
+  }
+}
