@@ -1,0 +1,126 @@
+{
+  "_comment": "Digital Sky NPNT Bulk Flight Upload — sample payload for POST /api/demo/bulk",
+  "_fields": {
+    "droneId":               "DGCA Unique Identification Number (UIN). Format: IN-UIN-<state>-<number>",
+    "pilotId":               "Remote Pilot Licence (RPL) number issued by DGCA",
+    "permissionArtefactId":  "Permission Artefact ID issued by Digital Sky for the flight zone",
+    "startLat":              "Takeoff latitude in decimal degrees (positive = North). Default: 12.9716 (Bengaluru)",
+    "startLon":              "Takeoff longitude in decimal degrees (positive = East). Default: 77.5946",
+    "startAlt":              "Takeoff altitude in metres above sea level. Default: 0",
+    "waypointCount":         "Number of HEARTBEAT log entries between TAKEOFF and LAND. Default: 4",
+    "flightDurationSeconds": "Total flight time in seconds (takeoff to landing). Default: 180",
+    "note":                  "Optional human-readable label — not stored on-chain"
+  },
+  "flights": [
+    {
+      "droneId":               "IN-UIN-KA-0101",
+      "pilotId":               "RPL-KA-2024-001",
+      "permissionArtefactId":  "pa-blr-tech-corridor-2026",
+      "startLat":              12.9716,
+      "startLon":              77.5946,
+      "startAlt":              920,
+      "waypointCount":         6,
+      "flightDurationSeconds": 240,
+      "note":                  "Bengaluru Tech Corridor — infrastructure inspection"
+    },
+    {
+      "droneId":               "IN-UIN-KA-0101",
+      "pilotId":               "RPL-KA-2024-001",
+      "permissionArtefactId":  "pa-blr-tech-corridor-2026",
+      "startLat":              12.9750,
+      "startLon":              77.5980,
+      "startAlt":              920,
+      "waypointCount":         5,
+      "flightDurationSeconds": 200,
+      "note":                  "Same drone — second flight (will auto-chain to first via previousLogHash)"
+    },
+    {
+      "droneId":               "IN-UIN-MH-0042",
+      "pilotId":               "RPL-MH-2024-007",
+      "permissionArtefactId":  "pa-mumbai-coastal-survey-2026",
+      "startLat":              18.9220,
+      "startLon":              72.8347,
+      "startAlt":              8,
+      "waypointCount":         8,
+      "flightDurationSeconds": 360,
+      "note":                  "Mumbai coastal survey — Marine Lines to Nariman Point"
+    },
+    {
+      "droneId":               "IN-UIN-DL-0017",
+      "pilotId":               "RPL-DL-2024-003",
+      "permissionArtefactId":  "pa-delhi-yamuna-monitoring-2026",
+      "startLat":              28.6448,
+      "startLon":              77.2167,
+      "startAlt":              214,
+      "waypointCount":         10,
+      "flightDurationSeconds": 420,
+      "note":                  "Delhi — Yamuna riverbank environmental monitoring"
+    },
+    {
+      "droneId":               "IN-UIN-TN-0088",
+      "pilotId":               "RPL-TN-2024-012",
+      "permissionArtefactId":  "pa-chennai-port-logistics-2026",
+      "startLat":              13.0827,
+      "startLon":              80.2707,
+      "startAlt":              6,
+      "waypointCount":         7,
+      "flightDurationSeconds": 300,
+      "note":                  "Chennai Port — logistics & cargo area patrol"
+    },
+    {
+      "droneId":               "IN-UIN-GJ-0033",
+      "pilotId":               "RPL-GJ-2024-005",
+      "permissionArtefactId":  "pa-ahmedabad-solar-farm-2026",
+      "startLat":              23.0225,
+      "startLon":              72.5714,
+      "startAlt":              53,
+      "waypointCount":         12,
+      "flightDurationSeconds": 540,
+      "note":                  "Ahmedabad solar farm inspection — Sanand district"
+    },
+    {
+      "droneId":               "IN-UIN-GJ-0033",
+      "pilotId":               "RPL-GJ-2024-005",
+      "permissionArtefactId":  "pa-ahmedabad-solar-farm-2026",
+      "startLat":              23.0240,
+      "startLon":              72.5730,
+      "startAlt":              53,
+      "waypointCount":         10,
+      "flightDurationSeconds": 480,
+      "note":                  "Same drone — continuation inspection, chained to previous flight"
+    },
+    {
+      "droneId":               "IN-UIN-WB-0055",
+      "pilotId":               "RPL-WB-2024-009",
+      "permissionArtefactId":  "pa-kolkata-heritage-2026",
+      "startLat":              22.5726,
+      "startLon":              88.3639,
+      "startAlt":              9,
+      "waypointCount":         5,
+      "flightDurationSeconds": 180,
+      "note":                  "Kolkata heritage corridor — 3D mapping flight"
+    },
+    {
+      "droneId":               "IN-UIN-RJ-0022",
+      "pilotId":               "RPL-RJ-2024-002",
+      "permissionArtefactId":  "pa-jaipur-pink-city-survey-2026",
+      "startLat":              26.9124,
+      "startLon":              75.7873,
+      "startAlt":              431,
+      "waypointCount":         6,
+      "flightDurationSeconds": 270,
+      "note":                  "Jaipur Pink City — urban planning photogrammetry"
+    },
+    {
+      "droneId":               "IN-UIN-AP-0076",
+      "pilotId":               "RPL-AP-2024-014",
+      "permissionArtefactId":  "pa-vizag-port-security-2026",
+      "startLat":              17.6868,
+      "startLon":              83.2185,
+      "startAlt":              3,
+      "waypointCount":         9,
+      "flightDurationSeconds": 390,
+      "note":                  "Visakhapatnam port security perimeter patrol"
+    }
+  ]
+}

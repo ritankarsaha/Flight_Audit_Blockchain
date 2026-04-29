@@ -20,6 +20,7 @@
       --red-bg:    #2d0f0f;
       --yellow:    #f59e0b;
       --yellow-bg: #2a1f07;
+      --purple:    #a78bfa;
       --text:      #e2e8f0;
       --muted:     #64748b;
       --muted2:    #94a3b8;
@@ -29,159 +30,191 @@
     body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
 
     /* ── Toasts ── */
-    #toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
-    .toast { padding: 12px 18px; border-radius: 8px; font-size: 13px; font-weight: 500; max-width: 360px; display: flex; align-items: center; gap: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.5); animation: slideIn .2s ease; }
-    .toast.ok  { background: var(--green-bg); border: 1px solid var(--green); color: var(--green); }
-    .toast.err { background: var(--red-bg);   border: 1px solid var(--red);   color: var(--red); }
-    .toast.info{ background: #0c1f3a; border: 1px solid var(--primary); color: #93c5fd; }
-    @keyframes slideIn { from { transform: translateX(120%); opacity:0; } to { transform: translateX(0); opacity:1; } }
+    #toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+    .toast { padding: 12px 18px; border-radius: 8px; font-size: 13px; font-weight: 500; max-width: 380px; display: flex; align-items: center; gap: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.5); animation: slideIn .2s ease; pointer-events: all; }
+    .toast.ok   { background: var(--green-bg); border: 1px solid var(--green); color: var(--green); }
+    .toast.err  { background: var(--red-bg);   border: 1px solid var(--red);   color: var(--red); }
+    .toast.info { background: #0c1f3a; border: 1px solid var(--primary); color: #93c5fd; }
+    @keyframes slideIn { from { transform: translateX(120%); opacity:0 } to { transform: translateX(0); opacity:1 } }
 
     /* ── Header ── */
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 0 32px;
-      height: 60px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 32px; height: 60px; display: flex; align-items: center; gap: 14px; position: sticky; top: 0; z-index: 100; }
     .logo { display: flex; align-items: center; gap: 10px; }
     .logo-icon { width: 32px; height: 32px; background: linear-gradient(135deg, #3b82f6, #8b5cf6); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
     .logo h1 { font-size: 16px; font-weight: 700; letter-spacing: -.02em; }
     .logo h1 span { color: var(--muted2); font-weight: 400; }
     .header-pills { display: flex; gap: 8px; margin-left: auto; align-items: center; }
     .pill { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 20px; letter-spacing: .04em; text-transform: uppercase; }
-    .pill.npnt { background: #1e1042; color: #a78bfa; border: 1px solid #4c1d95; }
-    .pill.net  { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-d); }
-    .pill.off  { background: var(--red-bg); color: var(--red); border: 1px solid #7f1d1d; }
-    #live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; margin-right: 2px; animation: pulse 2s infinite; }
-    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+    .pill.npnt  { background: #1e1042; color: var(--purple); border: 1px solid #4c1d95; }
+    .pill.net   { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-d); }
+    .pill.off   { background: var(--red-bg); color: var(--red); border: 1px solid #7f1d1d; }
+    #block-num { font-size: 11px; color: var(--muted); font-family: var(--mono); }
 
     /* ── Layout ── */
-    .layout { display: grid; grid-template-columns: 340px 1fr; gap: 0; min-height: calc(100vh - 60px); }
-    .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 24px 20px; display: flex; flex-direction: column; gap: 20px; }
-    .main { padding: 28px 32px; display: flex; flex-direction: column; gap: 24px; }
+    .layout { display: grid; grid-template-columns: 300px 1fr; min-height: calc(100vh - 60px); }
+    .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 24px 18px; display: flex; flex-direction: column; gap: 22px; overflow-y: auto; }
+    .main { padding: 24px 28px; display: flex; flex-direction: column; gap: 20px; overflow-y: auto; }
 
     /* ── Section labels ── */
-    .section-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+    .section-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
     .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
-    /* ── Stats bar ── */
-    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 12px; text-align: center; }
-    .stat-box .val { font-size: 22px; font-weight: 800; color: var(--primary); font-variant-numeric: tabular-nums; }
-    .stat-box .lbl { font-size: 10px; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: .05em; }
-    .stat-box .sub { font-size: 10px; color: var(--muted2); margin-top: 2px; font-family: var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    /* ── Stats ── */
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 10px; text-align: center; }
+    .stat-box .val { font-size: 20px; font-weight: 800; color: var(--primary); }
+    .stat-box .lbl { font-size: 9px; color: var(--muted); margin-top: 3px; text-transform: uppercase; letter-spacing: .05em; }
+    .stat-box .sub { font-size: 9px; color: var(--muted2); margin-top: 2px; font-family: var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    /* ── Submit panel ── */
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
-    .card-title { font-size: 13px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
-    .card-title .icon { width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+    /* ── Cards ── */
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .card-title { font-size: 13px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .icon { width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; }
     .icon-blue   { background: #1e3a5f; }
     .icon-green  { background: #0d2818; }
     .icon-purple { background: #1e1042; }
     .icon-orange { background: #2a1200; }
+    .icon-teal   { background: #062a2a; }
 
-    label { font-size: 11px; font-weight: 600; color: var(--muted2); text-transform: uppercase; letter-spacing: .06em; display: block; margin-bottom: 5px; }
-    .field { margin-bottom: 14px; }
-    input, select {
+    /* ── Forms ── */
+    label { font-size: 10px; font-weight: 700; color: var(--muted2); text-transform: uppercase; letter-spacing: .07em; display: block; margin-bottom: 5px; }
+    .field { margin-bottom: 12px; }
+    input, select, textarea {
       width: 100%; background: var(--surface); border: 1px solid var(--border2); color: var(--text);
-      border-radius: 7px; padding: 9px 12px; font-size: 13px; outline: none;
+      border-radius: 7px; padding: 8px 11px; font-size: 13px; outline: none;
       transition: border-color .15s; font-family: inherit;
     }
-    input:focus, select:focus { border-color: var(--primary); }
-    input::placeholder { color: var(--muted); }
-    .input-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(59,130,246,.15); }
+    input::placeholder, textarea::placeholder { color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+    /* Coord group */
+    .coord-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .coord-row input { text-align: right; font-family: var(--mono); font-size: 12px; }
+    .field-hint { font-size: 10px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+    /* Optional section */
+    .optional-toggle { font-size: 11px; color: var(--primary); cursor: pointer; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 12px; user-select: none; }
+    .optional-toggle:hover { text-decoration: underline; }
+    .optional-section { display: none; }
+    .optional-section.open { display: block; }
 
     /* ── Buttons ── */
-    .btn { border: none; border-radius: 8px; padding: 10px 18px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: all .15s; }
+    .btn { border: none; border-radius: 8px; padding: 10px 18px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: all .15s; white-space: nowrap; }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-d); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-d); }
     .btn-primary:disabled { opacity: .45; cursor: not-allowed; }
     .btn-green { background: #15803d; color: #dcfce7; }
-    .btn-green:hover { background: #166534; }
+    .btn-green:hover:not(:disabled) { background: #166534; }
+    .btn-green:disabled { opacity: .45; cursor: not-allowed; }
     .btn-outline { background: transparent; color: var(--muted2); border: 1px solid var(--border2); }
     .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
     .btn-sm { padding: 6px 12px; font-size: 11px; }
     .btn-full { width: 100%; justify-content: center; }
 
-    /* ── Output boxes ── */
-    .output { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; font-family: var(--mono); font-size: 11.5px; line-height: 1.7; min-height: 60px; position: relative; }
-    .output.hidden { display: none; }
-    .output.ok-border  { border-color: #166534; }
-    .output.err-border { border-color: #7f1d1d; }
-
-    /* ── Key-value rows ── */
-    .kv { display: flex; gap: 8px; align-items: baseline; padding: 3px 0; border-bottom: 1px solid var(--border); }
+    /* ── KV rows ── */
+    .kv { display: flex; gap: 8px; align-items: baseline; padding: 4px 0; border-bottom: 1px solid var(--border); }
     .kv:last-child { border-bottom: none; }
-    .kv .k { font-size: 10px; color: var(--muted); min-width: 110px; text-transform: uppercase; letter-spacing: .04em; flex-shrink: 0; }
+    .kv .k { font-size: 10px; color: var(--muted); min-width: 120px; text-transform: uppercase; letter-spacing: .04em; flex-shrink: 0; }
     .kv .v { color: var(--text); word-break: break-all; font-family: var(--mono); font-size: 11px; flex: 1; }
-    .kv .v.green { color: var(--green); }
-    .kv .v.red   { color: var(--red); }
-    .kv .v.blue  { color: #60a5fa; }
-    .kv .v.yellow{ color: var(--yellow); }
+    .kv .v.green  { color: var(--green); }
+    .kv .v.red    { color: var(--red); }
+    .kv .v.blue   { color: #60a5fa; }
+    .kv .v.purple { color: var(--purple); }
+    .kv .v.yellow { color: var(--yellow); }
 
-    .copy-btn { font-size: 9px; padding: 2px 6px; border-radius: 4px; background: var(--border); border: none; color: var(--muted2); cursor: pointer; margin-left: 6px; }
-    .copy-btn:hover { background: var(--primary); color: white; }
+    .copy-btn { font-size: 9px; padding: 2px 7px; border-radius: 4px; background: var(--border); border: none; color: var(--muted2); cursor: pointer; margin-left: 6px; vertical-align: middle; }
+    .copy-btn:hover { background: var(--primary); color: #fff; }
 
-    /* ── Chain visualizer ── */
-    .chain-viz { display: flex; flex-direction: column; gap: 0; }
-    .chain-node { display: flex; gap: 12px; align-items: flex-start; position: relative; padding-bottom: 4px; }
-    .chain-node:not(:last-child)::before { content: ''; position: absolute; left: 15px; top: 32px; width: 2px; height: calc(100% - 20px); background: linear-gradient(to bottom, var(--primary), var(--border)); }
-    .chain-bubble { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--primary); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--primary); flex-shrink: 0; z-index: 1; }
+    /* ── Tabs ── */
+    .tabs { display: flex; gap: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 4px; }
+    .tab { flex: 1; text-align: center; padding: 8px 4px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; border: none; background: transparent; color: var(--muted2); transition: all .15s; }
+    .tab.active { background: var(--primary); color: #fff; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: flex; flex-direction: column; gap: 16px; }
+
+    /* ── Chain viz ── */
+    .chain-viz { display: flex; flex-direction: column; }
+    .chain-node { display: flex; gap: 12px; align-items: flex-start; position: relative; }
+    .chain-node:not(:last-child)::before { content: ''; position: absolute; left: 15px; top: 32px; width: 2px; height: calc(100% - 20px); background: linear-gradient(var(--primary), var(--border)); }
+    .chain-bubble { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--primary); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--primary); flex-shrink: 0; z-index: 1; }
     .chain-bubble.genesis { border-color: var(--green); color: var(--green); }
     .chain-content { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
     .chain-content .hash { font-family: var(--mono); font-size: 10px; color: #60a5fa; word-break: break-all; }
-    .chain-content .meta { font-size: 11px; color: var(--muted2); margin-top: 4px; display: flex; gap: 14px; flex-wrap: wrap; }
-    .chain-content .meta span { display: flex; align-items: center; gap: 4px; }
-    .chain-link { font-size: 9px; color: var(--muted); font-family: var(--mono); margin-top: 5px; }
-    .chain-link .prev-hash { color: #a78bfa; }
+    .chain-content .meta { font-size: 11px; color: var(--muted2); margin-top: 4px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .chain-link { font-size: 10px; color: var(--muted); font-family: var(--mono); margin-top: 5px; }
+    .chain-link .prev { color: var(--purple); }
 
-    /* ── Status badge ── */
-    .status-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 20px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
-    .badge-valid   { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-d); }
-    .badge-invalid { background: var(--red-bg);   color: var(--red);   border: 1px solid #7f1d1d; }
+    /* ── Status badges ── */
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 20px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+    .badge-valid   { background: var(--green-bg);  color: var(--green);  border: 1px solid var(--green-d); }
+    .badge-invalid { background: var(--red-bg);    color: var(--red);    border: 1px solid #7f1d1d; }
     .badge-pending { background: var(--yellow-bg); color: var(--yellow); border: 1px solid #78350f; }
+    .badge-anchored { background: #0c1f3a; color: #60a5fa; border: 1px solid #1e3a5f; }
+    .badge-failed   { background: var(--red-bg); color: var(--red); border: 1px solid #7f1d1d; font-size: 9px; }
 
-    /* ── Error box ── */
+    /* ── Highlight / error boxes ── */
+    .highlight-box { background: var(--green-bg); border: 1px solid var(--green-d); border-radius: 8px; padding: 14px; }
+    .highlight-box .hl-title { font-size: 12px; font-weight: 700; color: var(--green); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
     .err-box { background: var(--red-bg); border: 1px solid #7f1d1d; border-radius: 8px; padding: 14px; color: var(--red); font-size: 12px; line-height: 1.6; }
     .err-box .err-title { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
-    .err-box .err-detail { color: #fca5a5; opacity: .8; font-size: 11px; font-family: var(--mono); }
+    .err-detail { color: #fca5a5; font-size: 11px; font-family: var(--mono); margin-top: 6px; opacity: .8; }
 
     /* ── Spinner ── */
-    .spinner { width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.2); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner { width: 13px; height: 13px; border: 2px solid rgba(255,255,255,.25); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg) } }
 
-    /* ── Tabs ── */
-    .tabs { display: flex; gap: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 4px; }
-    .tab { flex: 1; text-align: center; padding: 8px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; border: none; background: transparent; color: var(--muted2); transition: all .15s; }
-    .tab.active { background: var(--primary); color: white; }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+    /* ── Progress bar ── */
+    .progress-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .progress-bar { height: 6px; background: var(--primary); width: 0%; transition: width .3s ease; }
+    .progress-label { font-size: 11px; color: var(--muted2); padding: 8px 12px; display: flex; justify-content: space-between; }
 
-    /* ── How it works ── */
+    /* ── Bulk log entries ── */
+    .bulk-log { max-height: 340px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .bulk-entry { display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; font-size: 11px; }
+    .bulk-entry.anchored { border-left: 3px solid var(--green); }
+    .bulk-entry.failed   { border-left: 3px solid var(--red); }
+    .bulk-entry.pending  { border-left: 3px solid var(--border2); opacity: .5; }
+    .bulk-entry.active   { border-left: 3px solid var(--yellow); }
+    .bulk-entry .be-idx  { color: var(--muted); min-width: 26px; font-family: var(--mono); }
+    .bulk-entry .be-body { flex: 1; }
+    .bulk-entry .be-drone { font-weight: 600; color: var(--text); }
+    .bulk-entry .be-hash  { font-family: var(--mono); font-size: 10px; color: #60a5fa; margin-top: 2px; word-break: break-all; }
+    .bulk-entry .be-err   { font-size: 10px; color: var(--red); margin-top: 2px; }
+    .bulk-entry .be-meta  { font-size: 10px; color: var(--muted2); margin-top: 2px; }
+    .bulk-entry .be-status { margin-left: auto; flex-shrink: 0; }
+
+    /* ── JSON editor ── */
+    textarea.json-editor {
+      font-family: var(--mono); font-size: 12px; line-height: 1.6;
+      min-height: 280px; resize: vertical; color: #cbd5e1;
+      background: var(--surface); border-color: var(--border2);
+    }
+    textarea.json-editor.err { border-color: var(--red); }
+    textarea.json-editor.ok  { border-color: var(--green-d); }
+    .json-hint { font-size: 10px; color: var(--muted); margin-top: 5px; line-height: 1.5; }
+
+    /* ── How it works steps ── */
     .steps { display: flex; flex-direction: column; gap: 10px; }
-    .step { display: flex; gap: 12px; align-items: flex-start; }
-    .step-num { width: 22px; height: 22px; border-radius: 50%; background: var(--primary); color: white; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
-    .step-text .title { font-size: 12px; font-weight: 600; margin-bottom: 2px; }
-    .step-text .desc { font-size: 11px; color: var(--muted2); line-height: 1.5; }
+    .step { display: flex; gap: 11px; align-items: flex-start; }
+    .step-num { width: 20px; height: 20px; border-radius: 50%; background: var(--primary); color: white; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .step-text .title { font-size: 11px; font-weight: 600; margin-bottom: 2px; }
+    .step-text .desc  { font-size: 10px; color: var(--muted2); line-height: 1.5; }
+
+    /* ── Map placeholder ── */
+    .coord-preview { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px; display: flex; gap: 16px; align-items: center; }
+    .coord-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--primary); flex-shrink: 0; box-shadow: 0 0 8px var(--primary); }
+    .coord-text { font-size: 11px; color: var(--muted2); font-family: var(--mono); }
+    .coord-text strong { color: var(--text); }
 
     /* ── Responsive ── */
-    @media (max-width: 900px) {
+    @media (max-width: 860px) {
       .layout { grid-template-columns: 1fr; }
       .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
     }
 
-    /* ── Success highlight ── */
-    .highlight-box { background: var(--green-bg); border: 1px solid var(--green-d); border-radius: 8px; padding: 14px; }
-    .highlight-box .hl-title { font-size: 12px; font-weight: 700; color: var(--green); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
-
-    /* ── Scrollbar ── */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: var(--bg); }
     ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
   </style>
@@ -198,7 +231,7 @@
   <div class="pill npnt">NPNT v2</div>
   <div class="header-pills">
     <div id="net-pill" class="pill off">Connecting…</div>
-    <div style="font-size:11px; color:var(--muted); font-family:var(--mono)" id="block-num"></div>
+    <div id="block-num"></div>
   </div>
 </header>
 
@@ -206,75 +239,51 @@
 
   <!-- ── SIDEBAR ── -->
   <aside class="sidebar">
-
     <div>
-      <div class="section-label">System Overview</div>
+      <div class="section-label">Live Stats</div>
       <div class="stats-row">
         <div class="stat-box">
           <div class="val" id="s-total">—</div>
           <div class="lbl">Anchored</div>
         </div>
         <div class="stat-box">
-          <div class="val" id="s-contract" style="font-size:11px; font-family:var(--mono); padding-top:5px">—</div>
+          <div class="val" id="s-contract" style="font-size:10px; font-family:var(--mono); padding-top:5px">—</div>
           <div class="lbl">Contract</div>
         </div>
         <div class="stat-box">
-          <div class="val" id="s-net" style="font-size:11px; padding-top:5px">—</div>
+          <div class="val" id="s-net" style="font-size:11px; padding-top:4px">—</div>
           <div class="lbl">Network</div>
         </div>
       </div>
     </div>
 
     <div>
-      <div class="section-label">How It Works</div>
+      <div class="section-label">NPNT Pipeline</div>
       <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <div class="step-text">
-            <div class="title">Generate NPNT Log</div>
-            <div class="desc">Flight log is created with TAKEOFF, HEARTBEAT, and LAND entries per the DGCA spec.</div>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <div class="step-text">
-            <div class="title">Hash &amp; Sign</div>
-            <div class="desc">Deterministic JSON is SHA-256 hashed. The drone signs it with its RSA-2048 private key.</div>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <div class="step-text">
-            <div class="title">Anchor On-Chain</div>
-            <div class="desc">Only the hash fingerprint is written to the smart contract — immutable, timestamped.</div>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">4</div>
-          <div class="step-text">
-            <div class="title">Verify Anytime</div>
-            <div class="desc">Anyone can verify a flight log's integrity by querying the contract with the logHash.</div>
-          </div>
-        </div>
+        <div class="step"><div class="step-num">1</div><div class="step-text"><div class="title">Generate NPNT Log</div><div class="desc">TAKEOFF + HEARTBEAT waypoints + LAND entries per DGCA spec, with GPS coords and CRC-16 checksums.</div></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-text"><div class="title">Hash &amp; Sign</div><div class="desc">Deterministic JSON → SHA-256 hash. RSA-2048 SHA256withRSA signature by drone private key.</div></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-text"><div class="title">Anchor On-Chain</div><div class="desc">Only the 32-byte fingerprint is written to the Solidity contract — immutable, timestamped.</div></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-text"><div class="title">Chain Continuity</div><div class="desc"><code style="color:#60a5fa;font-size:9px">previousLogHash</code> links each flight to its predecessor — any gap or tampering is detectable.</div></div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-text"><div class="title">Verify Anytime</div><div class="desc">Anyone queries the contract by logHash to confirm authenticity — no trust in the API needed.</div></div></div>
       </div>
     </div>
 
     <div>
       <div class="section-label">Quick Actions</div>
-      <div style="display:flex; flex-direction:column; gap:8px;">
-        <button class="btn btn-outline btn-sm" onclick="switchToTab('verify-tab')">Verify a log hash</button>
-        <button class="btn btn-outline btn-sm" onclick="switchToTab('history-tab')">Browse drone history</button>
-        <button class="btn btn-outline btn-sm" onclick="loadStats()">Refresh stats</button>
+      <div style="display:flex; flex-direction:column; gap:8px">
+        <button class="btn btn-outline btn-sm" onclick="switchTab('verify')">Verify a log hash →</button>
+        <button class="btn btn-outline btn-sm" onclick="switchTab('history')">Browse drone history →</button>
+        <button class="btn btn-outline btn-sm" onclick="switchTab('bulk')">Bulk upload flights →</button>
+        <button class="btn btn-outline btn-sm" onclick="loadStats()">↻ Refresh stats</button>
       </div>
     </div>
 
-    <div style="margin-top:auto; padding-top:12px; border-top: 1px solid var(--border);">
-      <div style="font-size:10px; color:var(--muted); line-height:1.6;">
-        <div style="font-weight:700; margin-bottom:4px; color:var(--muted2);">DGCA / NPNT Compliance</div>
-        Logs conform to Digital Sky's Signed Flight Log format. Chain continuity is enforced via <code style="font-size:9px; color:#60a5fa;">previousLogHash</code> linkage on-chain.
+    <div style="margin-top:auto; padding-top:14px; border-top:1px solid var(--border)">
+      <div style="font-size:10px; color:var(--muted); line-height:1.6">
+        <div style="font-weight:700; color:var(--muted2); margin-bottom:5px">Sample JSON</div>
+        Download <a href="/sample-flights.json" style="color:var(--primary)" download>sample-flights.json</a> for the bulk upload format — 10 real Indian drone flights across Mumbai, Delhi, Bengaluru and more.
       </div>
     </div>
-
   </aside>
 
   <!-- ── MAIN ── -->
@@ -282,167 +291,295 @@
 
     <!-- Tabs -->
     <div class="tabs">
-      <button class="tab active" id="submit-tab" onclick="switchTab('submit')">Submit Flight</button>
-      <button class="tab" id="verify-tab" onclick="switchTab('verify')">Verify Log</button>
-      <button class="tab" id="history-tab" onclick="switchTab('history')">Drone History</button>
-      <button class="tab" id="chain-tab" onclick="switchTab('chain')">Chain Integrity</button>
+      <button class="tab active" id="tab-submit"  onclick="switchTab('submit')">Submit Flight</button>
+      <button class="tab"        id="tab-bulk"    onclick="switchTab('bulk')">Bulk Upload</button>
+      <button class="tab"        id="tab-verify"  onclick="switchTab('verify')">Verify Log</button>
+      <button class="tab"        id="tab-history" onclick="switchTab('history')">Drone History</button>
+      <button class="tab"        id="tab-chain"   onclick="switchTab('chain')">Chain Integrity</button>
     </div>
 
-    <!-- ── TAB: Submit ── -->
+    <!-- ══════════════════════ TAB: SUBMIT ══════════════════════ -->
     <div class="tab-panel active" id="panel-submit">
-      <div class="card">
-        <div class="card-title">
-          <div class="icon icon-blue">✈</div>
-          Submit New Flight Log
-        </div>
 
-        <div class="input-group">
+      <div class="card">
+        <div class="card-title"><div class="icon icon-blue">✈</div>Flight Details</div>
+
+        <div class="grid-2">
           <div class="field">
             <label>Drone UIN (DGCA ID)</label>
-            <input id="f-drone" placeholder="e.g. IN-UIN-0001" value="IN-UIN-DEMO-001">
+            <input id="f-drone" placeholder="IN-UIN-KA-0101" value="IN-UIN-DEMO-001">
           </div>
           <div class="field">
             <label>Pilot RPL</label>
-            <input id="f-pilot" placeholder="e.g. RPL-001" value="RPL-DEMO-001">
+            <input id="f-pilot" placeholder="RPL-KA-2024-001" value="RPL-DEMO-001">
           </div>
         </div>
         <div class="field">
           <label>Permission Artefact ID</label>
-          <input id="f-pa" placeholder="e.g. pa-permit-2026" value="pa-demo-2026">
+          <input id="f-pa" placeholder="pa-blr-survey-2026" value="pa-demo-2026">
         </div>
 
-        <div style="display:flex; gap:10px; align-items:center;">
+        <!-- GPS Coordinates -->
+        <div class="field">
+          <label>Takeoff Coordinates &amp; Altitude</label>
+          <div class="coord-row">
+            <div>
+              <input id="f-lat" type="number" step="0.0001" placeholder="Latitude" value="12.9716">
+              <div class="field-hint">Decimal °N (12.9716 = Bengaluru)</div>
+            </div>
+            <div>
+              <input id="f-lon" type="number" step="0.0001" placeholder="Longitude" value="77.5946">
+              <div class="field-hint">Decimal °E (77.5946 = Bengaluru)</div>
+            </div>
+            <div>
+              <input id="f-alt" type="number" step="1" placeholder="Altitude (m)" value="920">
+              <div class="field-hint">Metres above sea level</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coord preview -->
+        <div class="coord-preview" id="coord-preview" style="margin-bottom:14px">
+          <div class="coord-dot"></div>
+          <div class="coord-text">Takeoff at <strong id="prev-lat">12.9716</strong>° N, <strong id="prev-lon">77.5946</strong>° E, <strong id="prev-alt">920</strong> m ASL</div>
+        </div>
+
+        <!-- Optional: Flight parameters -->
+        <div class="optional-toggle" onclick="toggleOptional('flight-opts')">
+          <span id="flight-opts-arrow">▶</span> Flight parameters (optional)
+        </div>
+        <div class="optional-section" id="flight-opts">
+          <div class="grid-2">
+            <div class="field">
+              <label>Waypoint Count</label>
+              <input id="f-wpts" type="number" min="1" max="50" placeholder="4" value="4">
+              <div class="field-hint">HEARTBEAT entries between takeoff and landing</div>
+            </div>
+            <div class="field">
+              <label>Flight Duration (seconds)</label>
+              <input id="f-dur" type="number" min="30" max="7200" placeholder="180" value="180">
+              <div class="field-hint">Total flight time takeoff → landing</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:4px">
           <button class="btn btn-primary" onclick="submitFlight()" id="submit-btn">
             <span id="submit-spinner" style="display:none" class="spinner"></span>
             <span id="submit-label">Generate &amp; Anchor Flight</span>
           </button>
-          <span style="font-size:11px; color:var(--muted)">Generates, signs, and anchors a real NPNT log on-chain</span>
+          <span style="font-size:11px; color:var(--muted)">Generates a real NPNT log, signs it, and anchors to the contract</span>
         </div>
       </div>
 
-      <div id="submit-result" class="hidden" style="margin-top:0"><!-- filled dynamically --></div>
+      <!-- Preset locations -->
+      <div class="card">
+        <div class="card-title" style="margin-bottom:10px"><div class="icon icon-teal">◎</div>Quick Location Presets</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap">
+          <button class="btn btn-outline btn-sm" onclick="setCoords(12.9716,77.5946,920,'Bengaluru')">Bengaluru (920 m)</button>
+          <button class="btn btn-outline btn-sm" onclick="setCoords(28.6139,77.2090,216,'Delhi')">Delhi (216 m)</button>
+          <button class="btn btn-outline btn-sm" onclick="setCoords(19.0760,72.8777,14,'Mumbai')">Mumbai (14 m)</button>
+          <button class="btn btn-outline btn-sm" onclick="setCoords(13.0827,80.2707,6,'Chennai')">Chennai (6 m)</button>
+          <button class="btn btn-outline btn-sm" onclick="setCoords(22.5726,88.3639,9,'Kolkata')">Kolkata (9 m)</button>
+          <button class="btn btn-outline btn-sm" onclick="setCoords(26.9124,75.7873,431,'Jaipur')">Jaipur (431 m)</button>
+          <button class="btn btn-outline btn-sm" onclick="setCoords(23.0225,72.5714,53,'Ahmedabad')">Ahmedabad (53 m)</button>
+          <button class="btn btn-outline btn-sm" onclick="setCoords(17.6868,83.2185,3,'Vizag')">Vizag (3 m)</button>
+        </div>
+      </div>
+
+      <div id="submit-result"></div>
     </div>
 
-    <!-- ── TAB: Verify ── -->
+    <!-- ══════════════════════ TAB: BULK UPLOAD ══════════════════════ -->
+    <div class="tab-panel" id="panel-bulk">
+
+      <div class="card">
+        <div class="card-title"><div class="icon icon-teal">⬆</div>Bulk Flight Upload — JSON Payload</div>
+
+        <p style="font-size:12px; color:var(--muted2); margin-bottom:14px; line-height:1.6">
+          Paste or type a JSON array of flight configs below. Each entry is independently
+          generated, signed, and anchored on-chain. Flights sharing the same
+          <code style="color:#60a5fa; font-size:11px">droneId</code> are automatically chained via
+          <code style="color:#60a5fa; font-size:11px">previousLogHash</code>.
+          Supports up to <strong>200</strong> flights per request.
+        </p>
+
+        <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap">
+          <button class="btn btn-outline btn-sm" onclick="loadSampleJson()">Load sample-flights.json</button>
+          <button class="btn btn-outline btn-sm" onclick="clearBulkJson()">Clear</button>
+          <button class="btn btn-outline btn-sm" onclick="validateJson()">Validate JSON</button>
+          <span id="json-status" style="font-size:11px; color:var(--muted); align-self:center"></span>
+        </div>
+
+        <div class="field">
+          <label>JSON Payload — <code>{ "flights": [ … ] }</code></label>
+          <textarea id="bulk-json" class="json-editor" spellcheck="false" placeholder='{"flights":[{"droneId":"IN-UIN-KA-0101","pilotId":"RPL-KA-2024-001","permissionArtefactId":"pa-blr-survey-2026","startLat":12.9716,"startLon":77.5946,"startAlt":920,"waypointCount":4,"flightDurationSeconds":180}]}'
+            oninput="onJsonInput()"></textarea>
+          <div class="json-hint">
+            Required fields: <code>droneId</code>, <code>pilotId</code>, <code>permissionArtefactId</code>.<br>
+            Optional: <code>startLat</code>, <code>startLon</code>, <code>startAlt</code>, <code>waypointCount</code>, <code>flightDurationSeconds</code>, <code>note</code>.<br>
+            Download <a href="/sample-flights.json" style="color:var(--primary)" download>sample-flights.json</a> for a ready-to-use 10-flight example.
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap">
+          <button class="btn btn-green" onclick="runBulkUpload()" id="bulk-btn">
+            <span id="bulk-spinner" style="display:none" class="spinner"></span>
+            <span id="bulk-label">Anchor All Flights</span>
+          </button>
+          <span id="bulk-flight-count" style="font-size:11px; color:var(--muted)">0 flights parsed</span>
+        </div>
+      </div>
+
+      <div id="bulk-progress" style="display:none">
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span id="prog-label">Anchoring…</span>
+            <span id="prog-count">0 / 0</span>
+          </div>
+          <div class="progress-bar" id="prog-bar"></div>
+        </div>
+      </div>
+
+      <div id="bulk-log-wrap" style="display:none">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:12px" id="bulk-log-title">
+            <div class="icon icon-teal">≡</div>Anchoring Log
+          </div>
+          <div class="bulk-log" id="bulk-log"></div>
+        </div>
+      </div>
+
+      <div id="bulk-summary"></div>
+    </div>
+
+    <!-- ══════════════════════ TAB: VERIFY ══════════════════════ -->
     <div class="tab-panel" id="panel-verify">
       <div class="card">
-        <div class="card-title">
-          <div class="icon icon-green">✓</div>
-          Verify Flight Log Integrity
-        </div>
+        <div class="card-title"><div class="icon icon-green">✓</div>Verify Flight Log Integrity</div>
         <div class="field">
           <label>Log Hash (64-char hex)</label>
-          <input id="v-hash" placeholder="Paste a logHash from a submitted flight…" style="font-family:var(--mono)">
+          <input id="v-hash" placeholder="Paste a logHash from a submitted flight…" style="font-family:var(--mono); font-size:12px">
         </div>
-        <div style="display:flex; gap:10px;">
+        <div style="display:flex; gap:10px">
           <button class="btn btn-primary" onclick="verifyLog()">
             <span id="v-spinner" style="display:none" class="spinner"></span>
             Verify On-Chain
           </button>
-          <button class="btn btn-outline" onclick="document.getElementById('v-hash').value=''; document.getElementById('verify-result').className='hidden'">Clear</button>
+          <button class="btn btn-outline" onclick="clearVerify()">Clear</button>
         </div>
       </div>
-      <div id="verify-result" class="hidden" style="margin-top:0"></div>
+      <div id="verify-result"></div>
     </div>
 
-    <!-- ── TAB: History ── -->
+    <!-- ══════════════════════ TAB: HISTORY ══════════════════════ -->
     <div class="tab-panel" id="panel-history">
       <div class="card">
-        <div class="card-title">
-          <div class="icon icon-purple">≡</div>
-          Drone Flight History
-        </div>
+        <div class="card-title"><div class="icon icon-purple">≡</div>Drone Flight History</div>
         <div class="field">
           <label>Drone UIN</label>
-          <input id="h-drone" placeholder="Enter a Drone ID to look up its flights…">
+          <input id="h-drone" placeholder="e.g. IN-UIN-KA-0101">
         </div>
-        <div style="display:flex; gap:10px;">
-          <button class="btn btn-primary" onclick="loadHistory()">
-            <span id="h-spinner" style="display:none" class="spinner"></span>
-            Load History
-          </button>
-        </div>
+        <button class="btn btn-primary" onclick="loadHistory()">
+          <span id="h-spinner" style="display:none" class="spinner"></span>
+          Load History
+        </button>
       </div>
-      <div id="history-result" class="hidden" style="margin-top:0"></div>
+      <div id="history-result"></div>
     </div>
 
-    <!-- ── TAB: Chain ── -->
+    <!-- ══════════════════════ TAB: CHAIN ══════════════════════ -->
     <div class="tab-panel" id="panel-chain">
       <div class="card">
-        <div class="card-title">
-          <div class="icon icon-orange">⛓</div>
-          Verify Chain Integrity
-        </div>
-        <p style="font-size:12px; color:var(--muted2); margin-bottom:14px; line-height:1.6;">
-          Walks every flight in the contract for this drone and verifies that each flight's
-          <code style="color:#60a5fa; font-size:11px">previousLogHash</code> matches the previous flight's
-          <code style="color:#60a5fa; font-size:11px">logHash</code> — detecting any tampering or gap.
+        <div class="card-title"><div class="icon icon-orange">⛓</div>Verify Chain Integrity</div>
+        <p style="font-size:12px; color:var(--muted2); margin-bottom:14px; line-height:1.6">
+          Walks every flight on-chain for this drone and confirms each
+          <code style="color:#60a5fa;font-size:11px">previousLogHash</code> matches its predecessor —
+          detecting any gap, replay, or tampering.
         </p>
         <div class="field">
           <label>Drone UIN</label>
-          <input id="c-drone" placeholder="Enter a Drone ID to verify its chain…">
+          <input id="c-drone" placeholder="e.g. IN-UIN-KA-0101">
         </div>
         <button class="btn btn-primary btn-full" onclick="verifyChain()" id="chain-btn">
           <span id="c-spinner" style="display:none" class="spinner"></span>
           <span id="chain-label">Run Chain Verification</span>
         </button>
       </div>
-      <div id="chain-result" class="hidden" style="margin-top:0"></div>
+      <div id="chain-result"></div>
     </div>
 
   </main>
-</div>
+</div><!-- /layout -->
 
 <script>
 // ── Tab switching ─────────────────────────────────────────────────────────────
 function switchTab(name) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  document.getElementById(name + '-tab').classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
   document.getElementById('panel-' + name).classList.add('active');
 }
-function switchToTab(tabId) {
-  const name = tabId.replace('-tab','');
-  switchTab(name);
+
+// ── Optional section toggle ───────────────────────────────────────────────────
+function toggleOptional(id) {
+  const el  = document.getElementById(id);
+  const arr = document.getElementById(id + '-arrow');
+  el.classList.toggle('open');
+  arr.textContent = el.classList.contains('open') ? '▼' : '▶';
+}
+
+// ── Coord preview ─────────────────────────────────────────────────────────────
+function updateCoordPreview() {
+  const lat = parseFloat(document.getElementById('f-lat').value) || 0;
+  const lon = parseFloat(document.getElementById('f-lon').value) || 0;
+  const alt = parseFloat(document.getElementById('f-alt').value) || 0;
+  document.getElementById('prev-lat').textContent = lat.toFixed(4);
+  document.getElementById('prev-lon').textContent = lon.toFixed(4);
+  document.getElementById('prev-alt').textContent = alt;
+}
+['f-lat','f-lon','f-alt'].forEach(id =>
+  document.getElementById(id).addEventListener('input', updateCoordPreview));
+
+function setCoords(lat, lon, alt, name) {
+  document.getElementById('f-lat').value = lat;
+  document.getElementById('f-lon').value = lon;
+  document.getElementById('f-alt').value = alt;
+  updateCoordPreview();
+  toast('Location set to ' + name, 'info', 1800);
 }
 
 // ── Toast notifications ───────────────────────────────────────────────────────
 function toast(msg, type = 'info', dur = 3500) {
-  const c = document.getElementById('toast-container');
+  const c  = document.getElementById('toast-container');
   const el = document.createElement('div');
   el.className = 'toast ' + type;
-  el.innerHTML = (type === 'ok' ? '✓ ' : type === 'err' ? '✗ ' : 'ℹ ') + msg;
+  el.textContent = (type==='ok' ? '✓  ' : type==='err' ? '✗  ' : 'ℹ  ') + msg;
   c.appendChild(el);
   setTimeout(() => el.remove(), dur);
 }
 
-// ── Copy helper ───────────────────────────────────────────────────────────────
-function copyText(text, label = 'Copied') {
-  navigator.clipboard.writeText(text).then(() => toast(label + ' copied to clipboard', 'ok', 2000));
+function copyText(text, label) {
+  navigator.clipboard.writeText(text).then(() => toast((label||'Value') + ' copied', 'ok', 1800));
 }
 
-// ── API helpers ───────────────────────────────────────────────────────────────
+// ── API helper ────────────────────────────────────────────────────────────────
 async function api(path, opts = {}) {
-  const res = await fetch(path, opts);
+  const res  = await fetch(path, opts);
   const data = await res.json();
   return { ok: res.ok, status: res.status, data };
 }
 
-function shortHash(h) {
-  h = h.replace(/^0x/, '');
-  return h.slice(0, 10) + '…' + h.slice(-6);
-}
-function formatTs(ts) {
-  return new Date(ts * 1000).toLocaleString(undefined, { dateStyle:'medium', timeStyle:'short' });
-}
+function shortHash(h) { h = h.replace(/^0x/,''); return h.slice(0,10)+'…'+h.slice(-6); }
+function formatTs(ts)  { return new Date(ts*1000).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}); }
 
 // ── Stats ─────────────────────────────────────────────────────────────────────
 async function loadStats() {
   try {
     const { data } = await api('/api/stats');
     document.getElementById('s-total').textContent    = data.totalFlightsAnchored ?? '—';
-    document.getElementById('s-contract').textContent = (data.contractAddress || '').slice(0,10) + '…';
-    document.getElementById('s-net').textContent      = data.network?.includes('127') ? 'Local' : data.network || '—';
+    document.getElementById('s-contract').textContent = (data.contractAddress||'').slice(0,10)+'…';
+    document.getElementById('s-net').textContent      = data.network?.includes('127') ? 'Local' : data.network||'—';
     document.getElementById('net-pill').textContent   = '⬤ Connected';
     document.getElementById('net-pill').className     = 'pill net';
   } catch {
@@ -451,147 +588,274 @@ async function loadStats() {
   }
 }
 
-// ── Submit Flight ─────────────────────────────────────────────────────────────
+// ── Submit single flight ──────────────────────────────────────────────────────
 async function submitFlight() {
-  const btn     = document.getElementById('submit-btn');
-  const spinner = document.getElementById('submit-spinner');
-  const label   = document.getElementById('submit-label');
-  const out     = document.getElementById('submit-result');
+  const btn = document.getElementById('submit-btn');
+  const sp  = document.getElementById('submit-spinner');
+  const lbl = document.getElementById('submit-label');
+  const out = document.getElementById('submit-result');
 
-  const droneId = document.getElementById('f-drone').value.trim();
-  const pilotId = document.getElementById('f-pilot').value.trim();
-  const paId    = document.getElementById('f-pa').value.trim();
+  const droneId  = document.getElementById('f-drone').value.trim();
+  const pilotId  = document.getElementById('f-pilot').value.trim();
+  const paId     = document.getElementById('f-pa').value.trim();
+  const startLat = parseFloat(document.getElementById('f-lat').value);
+  const startLon = parseFloat(document.getElementById('f-lon').value);
+  const startAlt = parseFloat(document.getElementById('f-alt').value);
+  const waypointCount         = parseInt(document.getElementById('f-wpts').value) || 4;
+  const flightDurationSeconds = parseInt(document.getElementById('f-dur').value)  || 180;
 
-  if (!droneId || !pilotId || !paId) {
-    toast('Please fill in all fields before submitting.', 'err');
-    return;
-  }
+  if (!droneId || !pilotId || !paId) { toast('Fill in Drone UIN, Pilot RPL, and PA ID.', 'err'); return; }
+  if (isNaN(startLat)||isNaN(startLon)) { toast('Enter valid latitude and longitude.', 'err'); return; }
 
-  btn.disabled = true;
-  spinner.style.display = 'inline-block';
-  label.textContent = 'Anchoring to blockchain…';
-  out.className = 'hidden';
+  btn.disabled = true; sp.style.display='inline-block'; lbl.textContent='Anchoring…';
+  out.innerHTML = '';
   toast('Generating NPNT log and signing…', 'info');
 
   try {
     const { ok, status, data } = await api('/api/demo/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ droneId, pilotId, permissionArtefactId: paId }),
+      body: JSON.stringify({ droneId, pilotId, permissionArtefactId: paId, startLat, startLon, startAlt, waypointCount, flightDurationSeconds }),
     });
 
     if (ok) {
-      // Auto-fill other tabs
       document.getElementById('v-hash').value  = data.logHash;
       document.getElementById('h-drone').value = droneId;
       document.getElementById('c-drone').value = droneId;
 
       out.innerHTML = `
         <div class="highlight-box">
-          <div class="hl-title">✓ Flight anchored on-chain successfully</div>
-          <div class="kv"><span class="k">Log Hash</span><span class="v blue">${data.logHash}<button class="copy-btn" onclick="copyText('${data.logHash}', 'Log hash')">copy</button></span></div>
-          <div class="kv"><span class="k">Tx Hash</span><span class="v" style="color:#a78bfa">${data.txHash}<button class="copy-btn" onclick="copyText('${data.txHash}', 'Tx hash')">copy</button></span></div>
+          <div class="hl-title">✓ Flight anchored on-chain — Block #${data.blockNumber}</div>
+          <div class="kv"><span class="k">Log Hash</span><span class="v blue">${data.logHash}<button class="copy-btn" onclick="copyText('${data.logHash}','Log hash')">copy</button></span></div>
+          <div class="kv"><span class="k">Tx Hash</span><span class="v purple">${data.txHash}<button class="copy-btn" onclick="copyText('${data.txHash}','Tx hash')">copy</button></span></div>
           <div class="kv"><span class="k">Block</span><span class="v green">#${data.blockNumber}</span></div>
           <div class="kv"><span class="k">IPFS CID</span><span class="v" style="color:var(--muted2)">${data.ipfsCid}</span></div>
-          <div class="kv"><span class="k">Drone</span><span class="v">${droneId}</span></div>
-          <div class="kv"><span class="k">Pilot</span><span class="v">${pilotId}</span></div>
-          <div class="kv"><span class="k">Anchored</span><span class="v">${data.timestamp || new Date().toISOString()}</span></div>
+          <div class="kv"><span class="k">Drone</span><span class="v">${data.droneId}</span></div>
+          <div class="kv"><span class="k">Pilot</span><span class="v">${data.pilotId}</span></div>
+          <div class="kv"><span class="k">Takeoff</span><span class="v">${data.takeoffCoords?.lat}° N, ${data.takeoffCoords?.lon}° E, ${data.takeoffCoords?.alt} m</span></div>
+          <div class="kv"><span class="k">Landing</span><span class="v">${data.landCoords?.lat}° N, ${data.landCoords?.lon}° E, ${data.landCoords?.alt} m</span></div>
+          <div class="kv"><span class="k">Waypoints</span><span class="v">${data.waypointCount} HEARTBEAT entries logged</span></div>
+          <div class="kv"><span class="k">Anchored</span><span class="v green">${data.timestamp}</span></div>
         </div>
-        <p style="font-size:11px;color:var(--muted);margin-top:10px;line-height:1.5;">
-          The logHash and Tx fields were auto-filled in the <strong>Verify Log</strong> and <strong>Drone History</strong> tabs.
+        <p style="font-size:11px;color:var(--muted);margin-top:10px;line-height:1.5">
+          Auto-filled in <strong>Verify Log</strong>, <strong>Drone History</strong>, and <strong>Chain Integrity</strong> tabs.
         </p>`;
-      out.className = '';
-      toast('Flight anchored in block #' + data.blockNumber, 'ok');
+      toast('Anchored in block #' + data.blockNumber, 'ok');
       loadStats();
     } else {
       renderError(out, data, status);
     }
+  } catch (e) { renderNetErr(out); }
+  finally { btn.disabled=false; sp.style.display='none'; lbl.textContent='Generate & Anchor Flight'; }
+}
+
+// ── Bulk upload ───────────────────────────────────────────────────────────────
+let parsedFlights = [];
+
+async function loadSampleJson() {
+  try {
+    const r = await fetch('/sample-flights.json');
+    const j = await r.json();
+    // Strip the _comment and _fields meta keys before displaying
+    const clean = { flights: j.flights };
+    document.getElementById('bulk-json').value = JSON.stringify(clean, null, 2);
+    onJsonInput();
+    toast('Loaded 10-flight sample (India cities)', 'ok');
+  } catch { toast('Could not load sample-flights.json', 'err'); }
+}
+
+function clearBulkJson() {
+  document.getElementById('bulk-json').value = '';
+  document.getElementById('bulk-json').className = 'json-editor';
+  document.getElementById('json-status').textContent = '';
+  document.getElementById('bulk-flight-count').textContent = '0 flights parsed';
+  document.getElementById('bulk-progress').style.display = 'none';
+  document.getElementById('bulk-log-wrap').style.display = 'none';
+  document.getElementById('bulk-summary').innerHTML = '';
+  parsedFlights = [];
+}
+
+function onJsonInput() {
+  const raw = document.getElementById('bulk-json').value.trim();
+  const counter = document.getElementById('bulk-flight-count');
+  const status  = document.getElementById('json-status');
+  const ta      = document.getElementById('bulk-json');
+  if (!raw) { ta.className='json-editor'; counter.textContent='0 flights parsed'; status.textContent=''; parsedFlights=[]; return; }
+  try {
+    const obj = JSON.parse(raw);
+    parsedFlights = Array.isArray(obj) ? obj : (obj.flights || []);
+    ta.className = 'json-editor ok';
+    counter.textContent = parsedFlights.length + ' flight' + (parsedFlights.length!==1?'s':'') + ' parsed';
+    status.textContent = '✓ Valid JSON';
+    status.style.color = 'var(--green)';
   } catch (e) {
-    renderNetworkError(out, e);
-  } finally {
-    btn.disabled = false;
-    spinner.style.display = 'none';
-    label.textContent = 'Generate & Anchor Flight';
+    ta.className = 'json-editor err';
+    counter.textContent = '0 flights parsed';
+    status.textContent = '✗ ' + e.message.slice(0, 60);
+    status.style.color = 'var(--red)';
+    parsedFlights = [];
   }
 }
 
-// ── Verify Log ────────────────────────────────────────────────────────────────
+function validateJson() {
+  onJsonInput();
+  const status = document.getElementById('json-status').textContent;
+  toast(status.startsWith('✓') ? 'JSON is valid — ' + parsedFlights.length + ' flights ready' : 'JSON parse error — fix before uploading', status.startsWith('✓') ? 'ok' : 'err');
+}
+
+async function runBulkUpload() {
+  if (!parsedFlights.length) { toast('Paste valid JSON with a "flights" array first.', 'err'); return; }
+
+  const btn = document.getElementById('bulk-btn');
+  const sp  = document.getElementById('bulk-spinner');
+  const lbl = document.getElementById('bulk-label');
+
+  btn.disabled = true; sp.style.display='inline-block'; lbl.textContent='Anchoring…';
+
+  const total = parsedFlights.length;
+  const progWrap = document.getElementById('bulk-progress');
+  const progBar  = document.getElementById('prog-bar');
+  const progLbl  = document.getElementById('prog-label');
+  const progCnt  = document.getElementById('prog-count');
+  const logWrap  = document.getElementById('bulk-log-wrap');
+  const logEl    = document.getElementById('bulk-log');
+  const summary  = document.getElementById('bulk-summary');
+
+  progWrap.style.display = 'block';
+  logWrap.style.display  = 'block';
+  summary.innerHTML = '';
+  logEl.innerHTML   = '';
+  progBar.style.width = '0%';
+  progLbl.textContent = 'Sending to API…';
+  progCnt.textContent = '0 / ' + total;
+
+  // Render all entries as "pending" first
+  parsedFlights.forEach((f, i) => {
+    logEl.innerHTML += `
+      <div class="bulk-entry pending" id="be-${i}">
+        <span class="be-idx">#${i+1}</span>
+        <div class="be-body">
+          <div class="be-drone">${f.droneId || '(no droneId)'} — ${f.pilotId || '(no pilotId)'}</div>
+          <div class="be-meta">${f.permissionArtefactId || ''} ${f.startLat ? `| ${f.startLat}° N, ${f.startLon}° E, ${f.startAlt||0} m` : ''}</div>
+        </div>
+        <span class="be-status"><span class="badge badge-pending">pending</span></span>
+      </div>`;
+  });
+
+  toast('Anchoring ' + total + ' flights — this may take a moment…', 'info', 5000);
+
+  try {
+    const { ok, status, data } = await api('/api/demo/bulk', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ flights: parsedFlights }),
+    });
+
+    if (!ok) {
+      renderError(summary, data, status);
+      return;
+    }
+
+    const results = data.results || [];
+
+    results.forEach((r, i) => {
+      const el = document.getElementById('be-' + i);
+      if (!el) return;
+      if (r.status === 'anchored') {
+        el.className = 'bulk-entry anchored';
+        el.querySelector('.be-body').innerHTML += `
+          <div class="be-hash">${r.logHash} <button class="copy-btn" onclick="copyText('${r.logHash}','Hash')">copy</button></div>
+          <div class="be-meta">Block #${r.blockNumber} · Takeoff ${r.takeoffCoords?.lat}° N, ${r.takeoffCoords?.lon}° E, ${r.takeoffCoords?.alt} m</div>`;
+        el.querySelector('.be-status').innerHTML = '<span class="badge badge-anchored">anchored</span>';
+      } else {
+        el.className = 'bulk-entry failed';
+        el.querySelector('.be-body').innerHTML += `<div class="be-err">${r.error || 'Unknown error'}</div>`;
+        el.querySelector('.be-status').innerHTML = '<span class="badge badge-failed">failed</span>';
+      }
+
+      const pct = Math.round(((i + 1) / results.length) * 100);
+      progBar.style.width = pct + '%';
+      progCnt.textContent = (i + 1) + ' / ' + results.length;
+    });
+
+    progLbl.textContent = 'Done';
+    progBar.style.background = data.failed ? 'var(--yellow)' : 'var(--green)';
+
+    summary.innerHTML = `
+      <div class="card" style="border-color:${data.failed ? 'var(--yellow-bg)' : 'var(--green-d)'}">
+        <div class="card-title" style="margin-bottom:12px">
+          <div class="icon ${data.failed ? 'icon-orange' : 'icon-green'}">${data.failed ? '!' : '✓'}</div>
+          Bulk Anchor Complete
+        </div>
+        <div class="kv"><span class="k">Total</span><span class="v">${data.total}</span></div>
+        <div class="kv"><span class="k">Anchored</span><span class="v green">${data.anchored}</span></div>
+        <div class="kv"><span class="k">Failed</span><span class="v ${data.failed ? 'red' : 'green'}">${data.failed}</span></div>
+      </div>`;
+
+    toast(data.anchored + ' flight' + (data.anchored!==1?'s':'') + ' anchored' + (data.failed ? ', ' + data.failed + ' failed' : ''), data.failed ? 'info' : 'ok');
+    loadStats();
+
+  } catch (e) { renderNetErr(summary); }
+  finally { btn.disabled=false; sp.style.display='none'; lbl.textContent='Anchor All Flights'; }
+}
+
+// ── Verify single log ─────────────────────────────────────────────────────────
 async function verifyLog() {
   const hash = document.getElementById('v-hash').value.trim();
   const out  = document.getElementById('verify-result');
   const sp   = document.getElementById('v-spinner');
-
-  if (!hash || !/^[0-9a-fA-F]{64}$/.test(hash)) {
-    toast('Enter a valid 64-character hex logHash.', 'err');
-    return;
-  }
-
-  sp.style.display = 'inline-block';
-  out.className = 'hidden';
-
+  if (!hash || !/^[0-9a-fA-F]{64}$/.test(hash)) { toast('Enter a valid 64-character hex logHash.', 'err'); return; }
+  sp.style.display='inline-block'; out.innerHTML='';
   try {
     const { ok, data } = await api('/api/verify/' + hash);
-    const r = data;
-    const valid = r.valid;
-    const rec = r.onChainRecord || {};
-
+    const rec = data.onChainRecord || {};
+    const valid = data.valid;
     out.innerHTML = `
-      <div class="card" style="border-color: ${valid ? 'var(--green-d)' : '#7f1d1d'}">
-        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+      <div class="card" style="border-color:${valid ? 'var(--green-d)' : '#7f1d1d'}">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
           <div class="card-title" style="margin-bottom:0">On-Chain Record</div>
-          <span class="status-badge ${valid ? 'badge-valid' : 'badge-invalid'}">${valid ? '✓ VALID' : '✗ INVALID'}</span>
+          <span class="badge ${valid ? 'badge-valid' : 'badge-invalid'}">${valid ? '✓ VALID' : '✗ INVALID'}</span>
         </div>
-        <div class="kv"><span class="k">Log Hash</span><span class="v blue">${shortHash(rec.logHash || hash)}<button class="copy-btn" onclick="copyText('${(rec.logHash||hash).replace(/^0x/,'')}','Log hash')">copy</button></span></div>
-        <div class="kv"><span class="k">Drone ID</span><span class="v">${rec.droneId || '—'}</span></div>
-        <div class="kv"><span class="k">Pilot ID</span><span class="v">${rec.pilotId || '—'}</span></div>
+        <div class="kv"><span class="k">Log Hash</span><span class="v blue">${shortHash(rec.logHash||hash)}<button class="copy-btn" onclick="copyText('${(rec.logHash||hash).replace(/^0x/,'')}','Log hash')">copy</button></span></div>
+        <div class="kv"><span class="k">Drone ID</span><span class="v">${rec.droneId||'—'}</span></div>
+        <div class="kv"><span class="k">Pilot ID</span><span class="v">${rec.pilotId||'—'}</span></div>
         <div class="kv"><span class="k">Anchored</span><span class="v green">${rec.timestamp ? formatTs(rec.timestamp) : '—'}</span></div>
-        <div class="kv"><span class="k">Off-chain URI</span><span class="v" style="color:var(--muted2)">${rec.offChainURI || '—'}</span></div>
-        <div class="kv"><span class="k">Prev LogHash</span><span class="v" style="color:#a78bfa">${rec.previousLogHash && rec.previousLogHash !== '0x' + '0'.repeat(64) ? shortHash(rec.previousLogHash) : '(genesis — first flight)'}</span></div>
-        ${!valid ? `<div style="margin-top:12px;" class="err-box"><div class="err-title">Verification failed</div><div class="err-detail">${JSON.stringify(r)}</div></div>` : ''}
+        <div class="kv"><span class="k">Off-chain URI</span><span class="v" style="color:var(--muted2)">${rec.offChainURI||'—'}</span></div>
+        <div class="kv"><span class="k">Prev LogHash</span><span class="v purple">${rec.previousLogHash && rec.previousLogHash!=='0x'+'0'.repeat(64) ? shortHash(rec.previousLogHash) : '(genesis — first flight)'}</span></div>
+        ${!valid ? `<div class="err-box" style="margin-top:12px"><div class="err-title">Verification failed</div><div class="err-detail">${JSON.stringify(data)}</div></div>` : ''}
       </div>`;
-    out.className = '';
     toast(valid ? 'Log verified — record is authentic' : 'Verification failed', valid ? 'ok' : 'err');
-  } catch (e) {
-    renderNetworkError(out, e);
-  } finally {
-    sp.style.display = 'none';
-  }
+  } catch { renderNetErr(out); }
+  finally { sp.style.display='none'; }
 }
 
-// ── Drone History ─────────────────────────────────────────────────────────────
+function clearVerify() {
+  document.getElementById('v-hash').value = '';
+  document.getElementById('verify-result').innerHTML = '';
+}
+
+// ── Drone history ─────────────────────────────────────────────────────────────
 async function loadHistory() {
   const droneId = document.getElementById('h-drone').value.trim();
   const out     = document.getElementById('history-result');
   const sp      = document.getElementById('h-spinner');
-
   if (!droneId) { toast('Enter a Drone ID first.', 'err'); return; }
-
-  sp.style.display = 'inline-block';
-  out.className = 'hidden';
-
+  sp.style.display='inline-block'; out.innerHTML='';
   try {
-    const { ok, data } = await api('/api/drone/' + encodeURIComponent(droneId) + '/logs');
-
-    if (!ok || !data.flights) {
-      renderError(out, data, 0);
-      sp.style.display = 'none';
-      return;
-    }
-
-    const flights = data.flights;
-    const total   = data.totalFlights;
-
+    const { ok, data } = await api('/api/drone/'+encodeURIComponent(droneId)+'/logs');
+    if (!ok || !data.flights) { renderError(out, data, 0); return; }
+    const flights = data.flights, total = data.totalFlights;
     let rows = '';
     flights.forEach((f, i) => {
-      const isFirst = i === 0;
       const h = f.logHash.replace(/^0x/,'');
+      const isFirst = i===0;
       rows += `
         <div class="chain-node">
-          <div class="chain-bubble ${isFirst ? 'genesis' : ''}">${total - i}</div>
+          <div class="chain-bubble ${isFirst?'genesis':''}">${total-i}</div>
           <div class="chain-content">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
-              <div class="hash">${h}<button class="copy-btn" onclick="copyText('${h}','Hash'); document.getElementById('v-hash').value='${h}'">copy &amp; verify</button></div>
-              <span class="status-badge badge-valid" style="font-size:9px">ANCHORED</span>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">
+              <div class="hash">${h}<button class="copy-btn" onclick="copyText('${h}','Hash');document.getElementById('v-hash').value='${h}'">copy &amp; verify</button></div>
+              <span class="badge badge-anchored" style="font-size:9px">ANCHORED</span>
             </div>
             <div class="meta">
               <span>🕐 ${formatTs(f.timestamp)}</span>
@@ -599,139 +863,96 @@ async function loadHistory() {
               <span>👤 ${f.pilotId}</span>
             </div>
             <div class="chain-link">
-              ${isFirst
-                ? '<span style="color:var(--green)">⬤ Genesis — first flight (no predecessor)</span>'
-                : `← prev: <span class="prev-hash">${shortHash(f.previousLogHash)}</span>`}
+              ${isFirst ? '<span style="color:var(--green)">⬤ Genesis — first flight</span>'
+                        : `← prev: <span class="prev">${shortHash(f.previousLogHash)}</span>`}
             </div>
           </div>
         </div>`;
     });
-
     out.innerHTML = `
       <div class="card">
-        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
-          <div class="card-title" style="margin-bottom:0">
-            <div class="icon icon-purple">≡</div>
-            ${total} flight${total!==1?'s':''} for <code style="color:#60a5fa">${droneId}</code>
-          </div>
-          <button class="btn btn-outline btn-sm" onclick="document.getElementById('c-drone').value='${droneId}'; switchTab('chain'); verifyChain()">Verify chain</button>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+          <div class="card-title" style="margin-bottom:0"><div class="icon icon-purple">≡</div>${total} flight${total!==1?'s':''} for <code style="color:#60a5fa">${droneId}</code></div>
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('c-drone').value='${droneId}';switchTab('chain');verifyChain()">Verify chain →</button>
         </div>
         <div class="chain-viz">${rows}</div>
       </div>`;
-    out.className = '';
-    toast(`Loaded ${total} flight${total!==1?'s':''} for ${droneId}`, 'ok');
-  } catch (e) {
-    renderNetworkError(out, e);
-  } finally {
-    sp.style.display = 'none';
-  }
+    toast('Loaded '+total+' flight'+(total!==1?'s':'')+' for '+droneId, 'ok');
+  } catch { renderNetErr(out); }
+  finally { sp.style.display='none'; }
 }
 
-// ── Chain Integrity ───────────────────────────────────────────────────────────
+// ── Chain verify ──────────────────────────────────────────────────────────────
 async function verifyChain() {
   const droneId = document.getElementById('c-drone').value.trim();
   const out     = document.getElementById('chain-result');
   const sp      = document.getElementById('c-spinner');
-  const label   = document.getElementById('chain-label');
-
+  const lbl     = document.getElementById('chain-label');
   if (!droneId) { toast('Enter a Drone ID first.', 'err'); return; }
-
-  sp.style.display = 'inline-block';
-  label.textContent = 'Verifying…';
-  out.className = 'hidden';
-
+  sp.style.display='inline-block'; lbl.textContent='Verifying…'; out.innerHTML='';
   try {
-    const { ok, data } = await api('/api/chain/' + encodeURIComponent(droneId) + '/verify');
-
-    const valid  = data.chainValid;
-    const total  = data.totalFlights;
-    const flights = data.flights || [];
-
-    // Build chain viz with link status
+    const { ok, data } = await api('/api/chain/'+encodeURIComponent(droneId)+'/verify');
+    const valid = data.chainValid, total = data.totalFlights, flights = data.flights||[];
     let chainRows = '';
     flights.forEach((f, i) => {
       const h = f.logHash.replace(/^0x/,'');
-      const prevH = (f.previousLogHash || '').replace(/^0x/,'');
-      const isFirst = i === 0;
-      const prevIsZero = prevH === '0'.repeat(64) || prevH === '';
+      const isFirst = i===0;
       chainRows += `
         <div class="chain-node">
-          <div class="chain-bubble ${isFirst ? 'genesis' : ''}">${i + 1}</div>
+          <div class="chain-bubble ${isFirst?'genesis':''}">${i+1}</div>
           <div class="chain-content">
             <div class="hash">${h}</div>
-            <div class="meta">
-              <span>🕐 ${formatTs(f.timestamp)}</span>
-              <span>Block #</span>
-            </div>
+            <div class="meta"><span>🕐 ${formatTs(f.timestamp)}</span></div>
             <div class="chain-link">
-              ${isFirst
-                ? '<span style="color:var(--green)">⬤ Genesis flight</span>'
-                : `← links to: <span class="prev-hash">${shortHash(f.previousLogHash)}</span> <span style="color:var(--green)">✓</span>`}
+              ${isFirst ? '<span style="color:var(--green)">⬤ Genesis flight</span>'
+                        : `← links to: <span class="prev">${shortHash(f.previousLogHash)}</span> <span style="color:var(--green)">✓</span>`}
             </div>
           </div>
         </div>`;
     });
-
     out.innerHTML = `
-      <div class="card" style="border-color: ${valid ? 'var(--green-d)' : '#7f1d1d'}">
-        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
-          <div class="card-title" style="margin-bottom:0">
-            <div class="icon ${valid ? 'icon-green' : 'icon-orange'}">${valid ? '⛓' : '✗'}</div>
-            Chain Report — ${droneId}
-          </div>
-          <span class="status-badge ${valid ? 'badge-valid' : 'badge-invalid'}">${valid ? '✓ CHAIN INTACT' : '✗ CHAIN BROKEN'}</span>
+      <div class="card" style="border-color:${valid ? 'var(--green-d)' : '#7f1d1d'}">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+          <div class="card-title" style="margin-bottom:0"><div class="icon ${valid?'icon-green':'icon-orange'}">${valid?'⛓':'✗'}</div>Chain Report — ${droneId}</div>
+          <span class="badge ${valid?'badge-valid':'badge-invalid'}">${valid?'✓ CHAIN INTACT':'✗ CHAIN BROKEN'}</span>
         </div>
-        <div class="kv" style="margin-bottom:12px"><span class="k">Total flights</span><span class="v">${total}</span></div>
-        <div class="kv" style="margin-bottom:12px"><span class="k">Integrity</span><span class="v ${valid ? 'green' : 'red'}">${valid ? 'All previousLogHash links verified ✓' : 'Chain gap or tampered hash detected ✗'}</span></div>
-        ${total > 0 ? `<div style="margin-top:16px;"><div class="section-label">Chain Visualization</div><div class="chain-viz" style="margin-top:8px">${chainRows}</div></div>` : ''}
-        ${!valid ? `<div class="err-box" style="margin-top:12px"><div class="err-title">Chain integrity failure detected</div><div class="err-detail">One or more previousLogHash values do not match. This indicates the flight history may have been tampered with.</div></div>` : ''}
+        <div class="kv"><span class="k">Total flights</span><span class="v">${total}</span></div>
+        <div class="kv"><span class="k">Integrity</span><span class="v ${valid?'green':'red'}">${valid?'All previousLogHash links verified ✓':'Chain gap or tampered hash ✗'}</span></div>
+        ${total>0 ? `<div style="margin-top:16px"><div class="section-label">Linked Chain</div><div class="chain-viz" style="margin-top:8px">${chainRows}</div></div>` : ''}
+        ${!valid ? `<div class="err-box" style="margin-top:12px"><div class="err-title">Chain integrity failure</div><div class="err-detail">One or more previousLogHash values don't match. The flight history may have been tampered with.</div></div>` : ''}
       </div>`;
-    out.className = '';
-    toast(valid ? `Chain valid — ${total} flights linked correctly` : 'Chain integrity failure!', valid ? 'ok' : 'err', 4000);
-  } catch (e) {
-    renderNetworkError(out, e);
-  } finally {
-    sp.style.display = 'none';
-    document.getElementById('chain-label').textContent = 'Run Chain Verification';
-  }
+    toast(valid ? 'Chain valid — '+total+' flights linked' : 'Chain integrity failure!', valid?'ok':'err', 4000);
+  } catch { renderNetErr(out); }
+  finally { sp.style.display='none'; lbl.textContent='Run Chain Verification'; }
 }
 
 // ── Error renderers ───────────────────────────────────────────────────────────
+const ERROR_TIPS = {
+  DUPLICATE_LOG:    'This exact flight log was already anchored. Each logHash can only exist once on-chain.',
+  INVALID_SIGNATURE:'RSA signature mismatch — the log was not signed by the key it claims.',
+  CHAIN_ERROR:      'Blockchain transaction error. Ensure the Hardhat node is running on port 8545.',
+  VALIDATION_ERROR: 'Request body is missing required fields or has invalid types.',
+};
+
 function renderError(out, data, status) {
-  const code   = data.code   || 'ERROR';
-  const msg    = data.error  || data.message || 'An unexpected error occurred.';
-  const detail = data.detail || '';
-
-  const tips = {
-    DUPLICATE_LOG:    'This exact flight log was already anchored. Each log can only be submitted once.',
-    INVALID_SIGNATURE:'The RSA signature does not match the flight log. Ensure the correct drone key pair is used.',
-    CHAIN_ERROR:      'A blockchain transaction error occurred. The Hardhat node may need to be restarted.',
-    VALIDATION_ERROR: 'The request body is missing required fields or contains invalid data.',
-  };
-
+  const code = data.code||'ERROR', msg = data.error||data.message||'Unexpected error', detail = data.detail||'';
   out.innerHTML = `
     <div class="err-box">
-      <div class="err-title">✗ ${code} ${status ? `(HTTP ${status})` : ''}</div>
-      <div style="margin-top:6px; font-size:12px; color:#fca5a5">${msg}</div>
-      ${tips[code] ? `<div style="margin-top:8px; font-size:11px; color:#fcd5d5; background:rgba(0,0,0,.2); padding:8px; border-radius:6px; line-height:1.5">${tips[code]}</div>` : ''}
-      ${detail ? `<div class="err-detail" style="margin-top:8px">${detail.slice(0, 300)}${detail.length > 300 ? '…' : ''}</div>` : ''}
+      <div class="err-title">✗ ${code}${status ? ' (HTTP '+status+')' : ''}</div>
+      <div style="margin:6px 0;font-size:12px;color:#fca5a5">${msg}</div>
+      ${ERROR_TIPS[code] ? `<div style="margin-top:8px;font-size:11px;color:#fcd5d5;background:rgba(0,0,0,.2);padding:8px;border-radius:6px;line-height:1.5">${ERROR_TIPS[code]}</div>` : ''}
+      ${detail ? `<div class="err-detail">${detail.slice(0,300)}${detail.length>300?'…':''}</div>` : ''}
     </div>`;
-  out.className = '';
   toast(msg, 'err');
 }
 
-function renderNetworkError(out, e) {
-  out.innerHTML = `
-    <div class="err-box">
-      <div class="err-title">✗ Network Error</div>
-      <div style="margin-top:6px; font-size:12px; color:#fca5a5">Could not reach the API server.</div>
-      <div class="err-detail" style="margin-top:8px">Make sure the server is running on port 3000 and the Hardhat node is on port 8545.</div>
-    </div>`;
-  out.className = '';
+function renderNetErr(out) {
+  out.innerHTML = `<div class="err-box"><div class="err-title">✗ Network Error</div><div style="margin-top:6px;font-size:12px;color:#fca5a5">Could not reach the API server.</div><div class="err-detail">Make sure <code>pnpm dev</code> is running on port 3000 and Hardhat node on port 8545.</div></div>`;
   toast('Cannot reach API server', 'err');
 }
 
-// ── Boot ──────────────────────────────────────────────────────────────────────
+// ── Init ──────────────────────────────────────────────────────────────────────
+updateCoordPreview();
 loadStats();
 setInterval(loadStats, 10_000);
 </script>
